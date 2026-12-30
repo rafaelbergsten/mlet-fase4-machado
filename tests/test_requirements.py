@@ -28,5 +28,23 @@ def test_cloud_installs_the_cpu_build_of_torch():
     assert not any("nvidia" in line for line in REQUIREMENTS.read_text().splitlines())
 
 
+def test_cloud_has_a_cpu_torch_wheel_for_every_supported_python():
+    wheels = re.findall(
+        r"torch-[^ ]*?-cp(\d)(\d+)-cp\d+-manylinux_2_28_(\w+?)\.whl ;.*python_version == \"(\d)\.(\d+)\"",
+        REQUIREMENTS.read_text(),
+    )
+    covered = {
+        (f"{major}.{minor}", arch) for major, minor, arch, marker_major, marker_minor in wheels
+    }
+
+    assert all(
+        (major, minor) == (marker_major, marker_minor)
+        for major, minor, _, marker_major, marker_minor in wheels
+    )
+    assert covered == {
+        (version, arch) for version in ("3.12", "3.13", "3.14") for arch in ("x86_64", "aarch64")
+    }
+
+
 def test_app_requirements_do_not_pull_training_only_packages():
     assert {"datasets", "accelerate"}.isdisjoint(pinned_versions())
