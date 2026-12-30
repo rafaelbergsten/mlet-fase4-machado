@@ -182,7 +182,9 @@ def show_last_results() -> None:
 
 
 def originality_checker() -> None:
-    with st.expander("Verificar a originalidade de qualquer texto"):
+    with st.expander(
+        "Verificar a originalidade de qualquer texto", key="originality_checker", on_change="rerun"
+    ):
         st.caption(
             "Cole um trecho e veja quais sequências de "
             f"{config.ORIGINALITY_NGRAM} palavras existem no corpus de treino."
