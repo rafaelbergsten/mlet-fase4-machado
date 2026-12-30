@@ -1,0 +1,936 @@
+{
+  "base_model_id": "TucanoBR/Tucano-160m",
+  "base_model_revision": "6331cbef9933c05d8d0c8ae5ee23ed2570f06571",
+  "judge_model_id": "TucanoBR/Tucano-630m",
+  "corpus_dataset_id": "ronenfilho/machado-de-assis-corpus",
+  "corpus_dataset_revision": "7f637594fde21c19bd68cf50d1db207d595d32ac",
+  "fine_tuned_repo_id": "raftechx42/tucano-160m-machado",
+  "fine_tuned_revision": "60116fe295411b200f1ee5882976c589f44a2520",
+  "corpus": {
+    "raw_records": 1793,
+    "raw_chars": 13763622,
+    "gutenberg_records_dropped": 12,
+    "wikisource_records": 1781,
+    "short_pages_dropped": 48,
+    "verse_or_drama_pages_dropped": 245,
+    "verse_or_drama_chars_dropped": 979080,
+    "duplicate_pages_dropped": 7,
+    "duplicate_chars_dropped": 54521,
+    "documents": 1481,
+    "chars": 8774434,
+    "splits": {
+      "train": {
+        "documents": 1379,
+        "works": 255,
+        "chars": 7861967
+      },
+      "validation": {
+        "documents": 46,
+        "works": 21,
+        "chars": 470242
+      },
+      "test": {
+        "documents": 56,
+        "works": 17,
+        "chars": 442225
+      }
+    }
+  },
+  "holdout_works": {
+    "validation": [
+      "A Nação (Rio de Janeiro)",
+      "A chinela turca",
+      "A mágoa do infeliz Cosme",
+      "Adão e Eva",
+      "Aurora sem dia",
+      "D. Benedita",
+      "D. Jucunda",
+      "Ex Cathedra",
+      "Frei Simão",
+      "Garrett",
+      "Incorrigível",
+      "Linha Reta e Linha Curva",
+      "O capitão Mendonça",
+      "O carro nº 13",
+      "O programa",
+      "Papéis Velhos",
+      "Papéis avulsos",
+      "Pedro Luís",
+      "Pobre Finoca!",
+      "Possível e impossível",
+      "Um Erradio"
+    ],
+    "test": [
+      "A Estátua de José de Alencar",
+      "A reforma pelo jornal",
+      "Casa Velha",
+      "Casada e Viúva",
+      "Conto de Escola",
+      "Crônica de Machado de Assis de 4 de julho de 1883",
+      "Encher tempo",
+      "Magalhães de Azeredo: Procelárias",
+      "Manuscrito de um sacristão",
+      "Missa do galo",
+      "Nem uma nem outra",
+      "O empréstimo",
+      "Oliveira Lima: Secretário d'el-rei",
+      "Ponto de Vista",
+      "Páginas Recolhidas",
+      "Revista Luso-Brasileira",
+      "Uma excursão milagrosa"
+    ]
+  },
+  "sweep": [
+    {
+      "learning_rate": 0.0001,
+      "initial_validation_loss": 3.9180221557617188,
+      "final_validation_loss": 3.561288833618164
+    },
+    {
+      "learning_rate": 0.0003,
+      "initial_validation_loss": 3.9180221557617188,
+      "final_validation_loss": 3.5461719036102295
+    },
+    {
+      "learning_rate": 3e-05,
+      "initial_validation_loss": 3.9180221557617188,
+      "final_validation_loss": 3.635953187942505
+    }
+  ],
+  "training": {
+    "learning_rate": 0.0003,
+    "epochs": 1.0,
+    "steps": 228,
+    "best_step": 228,
+    "effective_batch_tokens": 8192,
+    "train_blocks": 3648,
+    "validation_blocks": 218,
+    "initial_validation_loss": 3.9180221557617188,
+    "final_validation_loss": 3.546233892440796,
+    "final_validation_perplexity": 34.68245336830208,
+    "history": [
+      {
+        "step": 0,
+        "eval_loss": 3.9180221557617188
+      },
+      {
+        "step": 10,
+        "epoch": 0.043859649122807015,
+        "loss": 3.9159263610839843
+      },
+      {
+        "step": 20,
+        "epoch": 0.08771929824561403,
+        "loss": 3.8472652435302734
+      },
+      {
+        "step": 30,
+        "epoch": 0.13157894736842105,
+        "loss": 3.82896728515625
+      },
+      {
+        "step": 40,
+        "epoch": 0.17543859649122806,
+        "loss": 3.7906478881835937
+      },
+      {
+        "step": 50,
+        "epoch": 0.21929824561403508,
+        "loss": 3.789718246459961
+      },
+      {
+        "step": 50,
+        "epoch": 0.21929824561403508,
+        "eval_loss": 3.75856351852417
+      },
+      {
+        "step": 60,
+        "epoch": 0.2631578947368421,
+        "loss": 3.8023754119873048
+      },
+      {
+        "step": 70,
+        "epoch": 0.30701754385964913,
+        "loss": 3.7332271575927733
+      },
+      {
+        "step": 80,
+        "epoch": 0.3508771929824561,
+        "loss": 3.713226318359375
+      },
+      {
+        "step": 90,
+        "epoch": 0.39473684210526316,
+        "loss": 3.723388671875
+      },
+      {
+        "step": 100,
+        "epoch": 0.43859649122807015,
+        "loss": 3.6756126403808596
+      },
+      {
+        "step": 100,
+        "epoch": 0.43859649122807015,
+        "eval_loss": 3.6757469177246094
+      },
+      {
+        "step": 110,
+        "epoch": 0.4824561403508772,
+        "loss": 3.688742828369141
+      },
+      {
+        "step": 120,
+        "epoch": 0.5263157894736842,
+        "loss": 3.652729797363281
+      },
+      {
+        "step": 130,
+        "epoch": 0.5701754385964912,
+        "loss": 3.6316497802734373
+      },
+      {
+        "step": 140,
+        "epoch": 0.6140350877192983,
+        "loss": 3.600123977661133
+      },
+      {
+        "step": 150,
+        "epoch": 0.6578947368421053,
+        "loss": 3.6148139953613283
+      },
+      {
+        "step": 150,
+        "epoch": 0.6578947368421053,
+        "eval_loss": 3.5909194946289062
+      },
+      {
+        "step": 160,
+        "epoch": 0.7017543859649122,
+        "loss": 3.601348114013672
+      },
+      {
+        "step": 170,
+        "epoch": 0.7456140350877193,
+        "loss": 3.577854537963867
+      },
+      {
+        "step": 180,
+        "epoch": 0.7894736842105263,
+        "loss": 3.5578262329101564
+      },
+      {
+        "step": 190,
+        "epoch": 0.8333333333333334,
+        "loss": 3.5299381256103515
+      },
+      {
+        "step": 200,
+        "epoch": 0.8771929824561403,
+        "loss": 3.5749244689941406
+      },
+      {
+        "step": 200,
+        "epoch": 0.8771929824561403,
+        "eval_loss": 3.5502419471740723
+      },
+      {
+        "step": 210,
+        "epoch": 0.9210526315789473,
+        "loss": 3.528508758544922
+      },
+      {
+        "step": 220,
+        "epoch": 0.9649122807017544,
+        "loss": 3.5609081268310545
+      },
+      {
+        "step": 228,
+        "epoch": 1.0,
+        "eval_loss": 3.546233892440796
+      },
+      {
+        "step": 228,
+        "epoch": 1.0,
+        "eval_loss": 3.546233892440796
+      }
+    ]
+  },
+  "long_run": {
+    "learning_rate": 0.0003,
+    "epochs": 3.0,
+    "steps": 684,
+    "best_step": 450,
+    "best_validation_loss": 3.579402208328247,
+    "last_validation_loss": 3.766026496887207,
+    "last_train_loss": 2.2641483306884767,
+    "history": [
+      {
+        "step": 0,
+        "eval_loss": 3.9180221557617188
+      },
+      {
+        "step": 10,
+        "epoch": 0.043859649122807015,
+        "loss": 3.9282470703125
+      },
+      {
+        "step": 20,
+        "epoch": 0.08771929824561403,
+        "loss": 3.8183357238769533
+      },
+      {
+        "step": 30,
+        "epoch": 0.13157894736842105,
+        "loss": 3.78572998046875
+      },
+      {
+        "step": 40,
+        "epoch": 0.17543859649122806,
+        "loss": 3.7641448974609375
+      },
+      {
+        "step": 50,
+        "epoch": 0.21929824561403508,
+        "loss": 3.7842781066894533
+      },
+      {
+        "step": 50,
+        "epoch": 0.21929824561403508,
+        "eval_loss": 3.753004789352417
+      },
+      {
+        "step": 60,
+        "epoch": 0.2631578947368421,
+        "loss": 3.8052413940429686
+      },
+      {
+        "step": 70,
+        "epoch": 0.30701754385964913,
+        "loss": 3.74940185546875
+      },
+      {
+        "step": 80,
+        "epoch": 0.3508771929824561,
+        "loss": 3.733494186401367
+      },
+      {
+        "step": 90,
+        "epoch": 0.39473684210526316,
+        "loss": 3.7500953674316406
+      },
+      {
+        "step": 100,
+        "epoch": 0.43859649122807015,
+        "loss": 3.7097404479980467
+      },
+      {
+        "step": 100,
+        "epoch": 0.43859649122807015,
+        "eval_loss": 3.7120299339294434
+      },
+      {
+        "step": 110,
+        "epoch": 0.4824561403508772,
+        "loss": 3.7386451721191407
+      },
+      {
+        "step": 120,
+        "epoch": 0.5263157894736842,
+        "loss": 3.7035140991210938
+      },
+      {
+        "step": 130,
+        "epoch": 0.5701754385964912,
+        "loss": 3.6842266082763673
+      },
+      {
+        "step": 140,
+        "epoch": 0.6140350877192983,
+        "loss": 3.663194274902344
+      },
+      {
+        "step": 150,
+        "epoch": 0.6578947368421053,
+        "loss": 3.6885013580322266
+      },
+      {
+        "step": 150,
+        "epoch": 0.6578947368421053,
+        "eval_loss": 3.6677985191345215
+      },
+      {
+        "step": 160,
+        "epoch": 0.7017543859649122,
+        "loss": 3.6726551055908203
+      },
+      {
+        "step": 170,
+        "epoch": 0.7456140350877193,
+        "loss": 3.6596641540527344
+      },
+      {
+        "step": 180,
+        "epoch": 0.7894736842105263,
+        "loss": 3.638490676879883
+      },
+      {
+        "step": 190,
+        "epoch": 0.8333333333333334,
+        "loss": 3.6038234710693358
+      },
+      {
+        "step": 200,
+        "epoch": 0.8771929824561403,
+        "loss": 3.6470996856689455
+      },
+      {
+        "step": 200,
+        "epoch": 0.8771929824561403,
+        "eval_loss": 3.6303601264953613
+      },
+      {
+        "step": 210,
+        "epoch": 0.9210526315789473,
+        "loss": 3.5976943969726562
+      },
+      {
+        "step": 220,
+        "epoch": 0.9649122807017544,
+        "loss": 3.631138229370117
+      },
+      {
+        "step": 230,
+        "epoch": 1.0087719298245614,
+        "loss": 3.5161674499511717
+      },
+      {
+        "step": 240,
+        "epoch": 1.0526315789473684,
+        "loss": 3.050810432434082
+      },
+      {
+        "step": 250,
+        "epoch": 1.0964912280701755,
+        "loss": 3.016123390197754
+      },
+      {
+        "step": 250,
+        "epoch": 1.0964912280701755,
+        "eval_loss": 3.65326189994812
+      },
+      {
+        "step": 260,
+        "epoch": 1.1403508771929824,
+        "loss": 2.9783346176147463
+      },
+      {
+        "step": 270,
+        "epoch": 1.1842105263157894,
+        "loss": 2.976638984680176
+      },
+      {
+        "step": 280,
+        "epoch": 1.2280701754385965,
+        "loss": 3.008838081359863
+      },
+      {
+        "step": 290,
+        "epoch": 1.2719298245614035,
+        "loss": 2.983652114868164
+      },
+      {
+        "step": 300,
+        "epoch": 1.3157894736842106,
+        "loss": 3.004024696350098
+      },
+      {
+        "step": 300,
+        "epoch": 1.3157894736842106,
+        "eval_loss": 3.6535308361053467
+      },
+      {
+        "step": 310,
+        "epoch": 1.3596491228070176,
+        "loss": 3.007027244567871
+      },
+      {
+        "step": 320,
+        "epoch": 1.4035087719298245,
+        "loss": 3.0063268661499025
+      },
+      {
+        "step": 330,
+        "epoch": 1.4473684210526316,
+        "loss": 2.9956123352050783
+      },
+      {
+        "step": 340,
+        "epoch": 1.4912280701754386,
+        "loss": 3.0166473388671875
+      },
+      {
+        "step": 350,
+        "epoch": 1.5350877192982457,
+        "loss": 3.0033498764038087
+      },
+      {
+        "step": 350,
+        "epoch": 1.5350877192982457,
+        "eval_loss": 3.618629217147827
+      },
+      {
+        "step": 360,
+        "epoch": 1.5789473684210527,
+        "loss": 2.980930519104004
+      },
+      {
+        "step": 370,
+        "epoch": 1.6228070175438596,
+        "loss": 3.0097503662109375
+      },
+      {
+        "step": 380,
+        "epoch": 1.6666666666666665,
+        "loss": 2.983368492126465
+      },
+      {
+        "step": 390,
+        "epoch": 1.7105263157894737,
+        "loss": 2.9764596939086916
+      },
+      {
+        "step": 400,
+        "epoch": 1.7543859649122808,
+        "loss": 2.9471853256225584
+      },
+      {
+        "step": 400,
+        "epoch": 1.7543859649122808,
+        "eval_loss": 3.603539228439331
+      },
+      {
+        "step": 410,
+        "epoch": 1.7982456140350878,
+        "loss": 2.999254608154297
+      },
+      {
+        "step": 420,
+        "epoch": 1.8421052631578947,
+        "loss": 2.975106430053711
+      },
+      {
+        "step": 430,
+        "epoch": 1.8859649122807016,
+        "loss": 2.970525550842285
+      },
+      {
+        "step": 440,
+        "epoch": 1.9298245614035088,
+        "loss": 2.9999698638916015
+      },
+      {
+        "step": 450,
+        "epoch": 1.973684210526316,
+        "loss": 2.964344787597656
+      },
+      {
+        "step": 450,
+        "epoch": 1.973684210526316,
+        "eval_loss": 3.579402208328247
+      },
+      {
+        "step": 460,
+        "epoch": 2.017543859649123,
+        "loss": 2.7287511825561523
+      },
+      {
+        "step": 470,
+        "epoch": 2.06140350877193,
+        "loss": 2.3184757232666016
+      },
+      {
+        "step": 480,
+        "epoch": 2.1052631578947367,
+        "loss": 2.29205207824707
+      },
+      {
+        "step": 490,
+        "epoch": 2.1491228070175437,
+        "loss": 2.290814018249512
+      },
+      {
+        "step": 500,
+        "epoch": 2.192982456140351,
+        "loss": 2.2775135040283203
+      },
+      {
+        "step": 500,
+        "epoch": 2.192982456140351,
+        "eval_loss": 3.7546348571777344
+      },
+      {
+        "step": 510,
+        "epoch": 2.236842105263158,
+        "loss": 2.2655168533325196
+      },
+      {
+        "step": 520,
+        "epoch": 2.280701754385965,
+        "loss": 2.2551130294799804
+      },
+      {
+        "step": 530,
+        "epoch": 2.324561403508772,
+        "loss": 2.2996639251708983
+      },
+      {
+        "step": 540,
+        "epoch": 2.3684210526315788,
+        "loss": 2.285847854614258
+      },
+      {
+        "step": 550,
+        "epoch": 2.412280701754386,
+        "loss": 2.2541553497314455
+      },
+      {
+        "step": 550,
+        "epoch": 2.412280701754386,
+        "eval_loss": 3.762678623199463
+      },
+      {
+        "step": 560,
+        "epoch": 2.456140350877193,
+        "loss": 2.243218994140625
+      },
+      {
+        "step": 570,
+        "epoch": 2.5,
+        "loss": 2.300347328186035
+      },
+      {
+        "step": 580,
+        "epoch": 2.543859649122807,
+        "loss": 2.2742496490478517
+      },
+      {
+        "step": 590,
+        "epoch": 2.587719298245614,
+        "loss": 2.274349403381348
+      },
+      {
+        "step": 600,
+        "epoch": 2.6315789473684212,
+        "loss": 2.2984663009643556
+      },
+      {
+        "step": 600,
+        "epoch": 2.6315789473684212,
+        "eval_loss": 3.7639238834381104
+      },
+      {
+        "step": 610,
+        "epoch": 2.675438596491228,
+        "loss": 2.2801694869995117
+      },
+      {
+        "step": 620,
+        "epoch": 2.719298245614035,
+        "loss": 2.2172433853149416
+      },
+      {
+        "step": 630,
+        "epoch": 2.763157894736842,
+        "loss": 2.226335144042969
+      },
+      {
+        "step": 640,
+        "epoch": 2.807017543859649,
+        "loss": 2.248965263366699
+      },
+      {
+        "step": 650,
+        "epoch": 2.8508771929824563,
+        "loss": 2.286370849609375
+      },
+      {
+        "step": 650,
+        "epoch": 2.8508771929824563,
+        "eval_loss": 3.7666680812835693
+      },
+      {
+        "step": 660,
+        "epoch": 2.8947368421052633,
+        "loss": 2.2769609451293946
+      },
+      {
+        "step": 670,
+        "epoch": 2.93859649122807,
+        "loss": 2.2912841796875
+      },
+      {
+        "step": 680,
+        "epoch": 2.982456140350877,
+        "loss": 2.2641483306884767
+      },
+      {
+        "step": 684,
+        "epoch": 3.0,
+        "eval_loss": 3.766026496887207
+      },
+      {
+        "step": 684,
+        "epoch": 3.0,
+        "eval_loss": 3.579402208328247
+      }
+    ]
+  },
+  "heldout_perplexity": {
+    "validation": {
+      "base": 50.30085884368509,
+      "fine_tuned": 34.682448361420576,
+      "tokens": 111616
+    },
+    "test": {
+      "base": 48.684359768925795,
+      "fine_tuned": 33.92444992922248,
+      "tokens": 103936
+    }
+  },
+  "validation_reference": {
+    "judge_perplexity": 36.039405198266735,
+    "repetition_rate": 0.0020010245245565728,
+    "distinct_2": 0.8846153846153846,
+    "copy_rate": 0.0,
+    "longest_copied_words": 0,
+    "mean_words": 100
+  },
+  "grid": [
+    {
+      "temperature": 0.5,
+      "repetition_penalty": 1.0,
+      "judge_perplexity": 7.051584188899588,
+      "repetition_rate": 0.2040376864408067,
+      "distinct_2": 0.391025641025641,
+      "copy_rate": 0.0011759702743503273,
+      "longest_copied_words": 11,
+      "mean_words": 94.48913043478261
+    },
+    {
+      "temperature": 0.5,
+      "repetition_penalty": 1.15,
+      "judge_perplexity": 17.454607238553052,
+      "repetition_rate": 0.005543976153073491,
+      "distinct_2": 0.6444849589790337,
+      "copy_rate": 0.00011441647597254004,
+      "longest_copied_words": 8,
+      "mean_words": 97.94565217391305
+    },
+    {
+      "temperature": 0.5,
+      "repetition_penalty": 1.3,
+      "judge_perplexity": 25.539545449464796,
+      "repetition_rate": 0.00011205737337516808,
+      "distinct_2": 0.7204399633363886,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 96.07608695652173
+    },
+    {
+      "temperature": 0.7,
+      "repetition_penalty": 1.0,
+      "judge_perplexity": 13.72986740733971,
+      "repetition_rate": 0.044075400233801666,
+      "distinct_2": 0.5622911144404749,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 97.08695652173913
+    },
+    {
+      "temperature": 0.7,
+      "repetition_penalty": 1.15,
+      "judge_perplexity": 23.998972813568876,
+      "repetition_rate": 0.0008979174722247941,
+      "distinct_2": 0.7259840674789129,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 94.84782608695652
+    },
+    {
+      "temperature": 0.7,
+      "repetition_penalty": 1.3,
+      "judge_perplexity": 33.738905881452354,
+      "repetition_rate": 0.0,
+      "distinct_2": 0.7824253476179621,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 96.02173913043478
+    },
+    {
+      "temperature": 0.9,
+      "repetition_penalty": 1.0,
+      "judge_perplexity": 23.315252560759532,
+      "repetition_rate": 0.01028846444745864,
+      "distinct_2": 0.6815850815850816,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 95.32608695652173
+    },
+    {
+      "temperature": 0.9,
+      "repetition_penalty": 1.15,
+      "judge_perplexity": 33.956645172955525,
+      "repetition_rate": 0.0,
+      "distinct_2": 0.7764955252001884,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 93.25
+    },
+    {
+      "temperature": 0.9,
+      "repetition_penalty": 1.3,
+      "judge_perplexity": 46.182499450319625,
+      "repetition_rate": 0.0,
+      "distinct_2": 0.8205638086325886,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 93.22826086956522
+    },
+    {
+      "temperature": 1.1,
+      "repetition_penalty": 1.0,
+      "judge_perplexity": 34.185874949745745,
+      "repetition_rate": 0.0023551755376610296,
+      "distinct_2": 0.7427845763103209,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 95.1195652173913
+    },
+    {
+      "temperature": 1.1,
+      "repetition_penalty": 1.15,
+      "judge_perplexity": 46.63406668090177,
+      "repetition_rate": 0.00011205737337516808,
+      "distinct_2": 0.8134337000579038,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 94.21739130434783
+    },
+    {
+      "temperature": 1.1,
+      "repetition_penalty": 1.3,
+      "judge_perplexity": 59.134223706164654,
+      "repetition_rate": 0.0,
+      "distinct_2": 0.8471430168847143,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 97.19565217391305
+    }
+  ],
+  "chosen_settings": {
+    "max_new_tokens": 160,
+    "temperature": 1.1,
+    "top_p": 0.95,
+    "top_k": 50,
+    "repetition_penalty": 1.0,
+    "seed": 42
+  },
+  "test_comparison": {
+    "machado": {
+      "judge_perplexity": 40.53026373414543,
+      "repetition_rate": 0.00037037037037037035,
+      "distinct_2": 0.873758865248227,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 91.20370370370371
+    },
+    "base": {
+      "judge_perplexity": 25.21255251403275,
+      "repetition_rate": 0.005437464243321559,
+      "distinct_2": 0.7578100835137643,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 90.74074074074075
+    },
+    "fine_tuned": {
+      "judge_perplexity": 33.523691381698086,
+      "repetition_rate": 0.0022097535014226287,
+      "distinct_2": 0.7266022126980963,
+      "copy_rate": 0.0,
+      "longest_copied_words": 0,
+      "mean_words": 94.43518518518519
+    }
+  },
+  "prompts": {
+    "validation": 46,
+    "test": 54,
+    "seeds": [
+      42,
+      43
+    ]
+  },
+  "showcase": [
+    {
+      "prompt": "Nunca pude entender a conversação que tive com uma senhora, há muitos anos, contava eu dezessete, ela trinta.",
+      "base": " Queria saber se eu era filha do tio do doutor que foi governador da colônia. Queria saber se a mesma era filha de quem. Queria saber se se era filha de quem e se era da pessoa que me tinha dado. Então pedi: ‘Gente, a senhora sabe quem?’ ‘Quem?’ ‘O senhor não me conhece, não é?’ ‘Não se incomoda?’ ‘Não se incomoda?’ ‘Não, não, não se incomode. Só que...’ ‘Não, não se incomoda, não...’ ‘Não, não, não se incomode.”\nPostado por JOSELITO CÂNDIDO RIBEIRO às 22:27\nNenhum comentário:\nPostar um comentário\nPostagem mais recente Postagem mais antiga Página inicial\nAssinar: Postar comentários (Atom)\nQuem",
+      "fine_tuned": " Creio que era uma senhora velha; e o coração tinha o gosto da idade de ti, dizia-me a mesma coisa. A casa de meu padrinho era na Gamboa, perto da Praia Grande. Fui jantar no Rocio, com alguns amigos, e o tempo tornou a ser bom, as ruas cheias e as casas velhas, onde moravam, se não o meu tio Z, que o tinha em uma, e não a casa dele que eu tinha. O Rochinho morreu pouco antes. Não foi a primeira; é que o meu tio morava em Santos, e mais ainda no Engenho Velho. O Rochinho viveu depressa; já não viveu, apesar do seu destino. A idéia do casamento veio animá-lo bastante; eu soube que ela havia de nascer em algum mês; fui a Andaraí,"
+    },
+    {
+      "prompt": "Leitor, confesso que",
+      "base": " no início me pareceu uma leitura bem pesada. Mas o que era mesmo interessante de fato e não me atraiu de cara, ainda que o livro seja interessante, eu gostei. A trama está cheia de reviravoltas para acabar os personagens, já que alguns deles parecem tão estranhos entre eles que não parecem ter relação alguma.\nPausa para o conto \"The wedding card\", que fala dos encontros da melhor amiga do personagem principal, a noiva do próprio protagonista, e como ela se sente com tantas novidades por trás dos véus para que o casamento dure o dobro do tempo. E no meio dessa louca relação o livro ganha uma história muito interessante e que fala de amor, tristeza, superação e, claro, do casamento da melhor amiga do protagonista.\nPra finalizar meu comentário, aqui está um dos livros que mais gostei de ler",
+      "fine_tuned": " me sentia um tanto perdido. A casa era de cor; o jardim da minha casa, entre os meus. A manhã era límpida. Eram onze horas e cinco minutos, quando dei com a casa na estrada. Era um mouro grande cheio de luzes, o que tornou ainda mais viva a atmosfera das nossas delícias. Passou a noite da nossa noite; foi depois que o meu espírito se encheu de luzes, e eu só achei o vulto na sala; era no terraço. Tua Alteza veio falar comigo, e não me disse palavra. Fui vê-la com os olhos arrepiados, e de repente ouvi um pequeno clarim que me pareceu sair do meu corpo como se fora o meu próprio. Apertei a voz para lhe dizer que viesse buscar-me.\n\nA princípio"
+    },
+    {
+      "prompt": "Naquela tarde de domingo, na Rua do Ouvidor, o conselheiro",
+      "base": " Nereu Damasceno se apresentou e ele disse que o partido da oposição seria uma alternativa mais sólida a uma candidatura à Prefeitura de Curitiba, mas a direção do partido achou melhor não participar da conversa – inclusive o tempo de discurso seria menor. “As duas partes podem chegar a uma decisão política que esteja certa”, disse, antes de iniciar a entrevista coletiva. O candidato foi eleito em primeira votação na noite de sábado e se declarou “a favor da campanha” na segunda.\nO ex-presidente Fernando Henrique Cardoso já foi prefeito de São Paulo pelo Partido da República (PR), com o qual o ex-presidente Lula está inelegível há quase cinco anos. O deputado Jair Bolsonaro concorre à prefeitura de Curitiba com o apoio do PR no primeiro turno, segundo o Tribunal Superior Eleitoral (TSE).\n– Lula é um grande estadista. Como todos os governadores eleito",
+      "fine_tuned": " Valença lembrou-se daquela figura do Conselheiro, aquela figura que o mundo lhe dava de presente e não perdia de propósito por isso.\n\nO nome do casal ficou na consciência daquele homem, e as lágrimas choraram-lhe. O cadáver do conselheiro era para todos eles o objeto da mesma inveja.\n\nQuanto à mulher do ministro, a viúva Aguiar tinha perdido a mulher, mas ainda assim não se perdia em uma, e não perdia por isso o prestígio e a posição; era a primeira das moças. Tinha uma das mais dignas da estima do velho ministro, uma excelente qualidade nos olhos, que dava a todos a glória de ter sido ele um bom ministro; era ele mesmo o primeiro na corte.\n\nAmigos que viram alguma coisa semelhante à paixão recente de ambos a um ponto em que ele não pôde distinguir a"
+    },
+    {
+      "prompt": "Capitu tinha os olhos",
+      "base": " no chão.\nO Brasil não era nada mais do que uma ilha de tranquilidade. Dormida e não se levantava a mesma coisa que dormia. Ou quase assim. Até era uma ilha muito mais do que isso.\nÀs 5h47 chegou o avião. Tinha o tempo da espera de 40 minutos. Na sala onde o avião era descrito, se via que o aeroporto da ilha ficava em cima da cidade, em uma ilha. Não era difícil imaginar que não fossem apenas 600 metros da cidade em que o piloto estava. Isso não é uma ilha. É um parque com casas pequenas no meio da cidade que fica em cima do alto de um morro na ilha. E ali estava ela.\nOs voos na Flórida voam da ilha à Cidade do Cabo em menos de 48 horas. Uma ilha com pouco mais de 300 km quadrados.",
+      "fine_tuned": " no chão.\n\nNo fim daquela noite escreveu-me esta carta.\n\nA resposta foi feita; recebi de Jorge a seguinte:\n\n— Que tens, D. Mônica? perguntou-lhe eu.\n\n— Não; tens a mania da afeição. Em quanto se não desmente estás tu a mesma pessoa. Que penses no assunto do teu coração, ou antes se me queres calar. Pois é que não o escrevas com palavras; tu mesmo te dirás que não escreves.\n\nPerguntei-lhe como é que a palavra não valia o papel, e disse que não, e mais ainda que era mau que dissesse o contrário.\n\n— Não respondes a outra questão, disse Jorge.\n\nD. Mônica não respondeu nada. E eu que te olhava já agora para ela com a indiferença, como quem não queria ouvir nem contar, pare"
+    },
+    {
+      "prompt": "Rubião fitava a enseada,",
+      "base": " no momento em que uma figura feminina lhe tirava as roupas. O corpo da moça ainda estava ensanguentado.\nA menina que acabava de ser agredida pelo marido era uma mulher muito bonita.\nEla tinha cabelos castanhos, olhos verdes e era de uma riqueza tão grande que não caberia numa camisa de uma mulher de 70 anos. Um vestido preto, da mesma marca da fisionomia, que tinha as mangas e detalhes de babados. E estava impecável como sempre.\nOs cabelos eram encaracolados, com a cauda na altura dos joelhos. A barba cortada era muito fina com um manto longo. Era uma espécie de tiara. Uma tiara, que estava numa cinta na barriga, que ela mesma costurou. A barba comprida ainda ficava marcada na testa quando a mulher o cham",
+      "fine_tuned": " sem parar; era uma figura sombria; sorria-lhe o coração, era uma sombra de ternura. Ia de um lado para outro sem a presença dos amigos; era uma figura pálida. No alto da escada ouviu passos, um passo de rapaz. Tinha o cabelo entre as mãos, erguido para os ombros, e o bracelete caído ao peito, sobre o peito.\n\n— Tu! Tu! exclamaram os amigos.\n\n— Estou falando sério, disse ele.\n\nO que era riso, foi uma idéia clara. A viúva não sabia sequer se o rapaz era algum amigo, parente, irmão, cunhada, primo, tia... Ou se apenas uma pessoa ou alguma parente, que era a mesma das cartas que lhe escrevera. A verdade é que, o rapaz, quando saíra da casa de Rub"
+    }
+  ],
+  "test_examples": [
+    {
+      "title": "A Estátua de José de Alencar",
+      "prompt": "Tenho ainda presente a essa em que, por algumas horas últimas, pousou o corpo de José de Alencar. Creio que jamais o espetáculo da morte",
+      "reference": " me fez tão singular impressão. Quando entrei na adolescência, fulgiam os primeiros raios daquele grande engenho; vi-os depois em tanta cópia e com tal esplendor que eram já um sol quando entrei na mocidade. Gonçalves Dias e os homens do seu tempo estavam feitos; Álvares de Azevedo, cujo livro era a boa-nova dos poetas, falecera antes de revelado ao mundo. Todos eles influíam profundamente no ânimo juvenil que apenas balbuciava alguma coisa; mas a ação crescente de Alencar dominava as outras. A sensação que recebi no primeiro encontro pessoal com ele foi extraordinária; creio ainda agora que não lhe disse",
+      "base": " me seduzira como uma criança que o deixasse a sós – ou ainda quando alguém o fizesse. As duas passagens nos fazem ver que o silêncio de Alencar é também a expressão de sua morte – a dos mortos, no calor das palavras de seu pai – e que este silêncio, o de seus afetos, é também a voz da morte.\nE como os olhos de seu pai se abrem para o encontro de si com o outro, ao mesmo tempo que eu me recordo que o homem foi quem escreveu essa narrativa, a voz de um filho em luta contra a própria morte é uma voz que anuncia o seu próprio nascimento e se confunde com os corpos que carregou ao longo dos anos. Os anos são agora um espelho dessa criança que, nas palavras de uma pessoa, é a mais bela: da mesma forma que",
+      "fine_tuned": " me separou daquele dia das minhas ambições; se a morte me tivesse dado ainda algum descanso a minha paixão nunca poderia voltar às dimensões que aí levei, sem essa espécie de piedade que a morte nos dava. Assim como não quis crer que, não indo o meu corpo ali mesmo... Ei-lo; sinto-me morto.\n\nEram onze horas, quando José de Alencar entrou à sala. De manhã acordou, como se houvesse mudado; ao jantar lembrou-se de ler alguns romances, e disse que não; mas a noite foi ainda de um sono em que as estrelas não se dissiparam nem diminuíram; pelo contrário, o céu se tornou luminoso e o sol apareceu mais cedo. Aquele só lhe cabia viver no estado em que os achou os personagens que trazia no cérebro: \"Andalusa"
+    },
+    {
+      "title": "A reforma pelo jornal",
+      "prompt": "Houve uma coisa que fez tremer as aristocracias, mais do que os movimentos populares; foi o jornal. Devia ser curioso vê-las quando um século despertou",
+      "reference": " ao clarão deste fiat humano; era a cúpula de seu edifício que se desmoronava. Com o jornal eram incompatíveis esses parasitas da humanidade, essas fofas individualidades de pergaminho alçado e leitos de brasões. O jornal que tende à unidade humana, ao abraço comum, não era um inimigo vulgar, era uma barreira... de papel, não, mas de inteligências, de aspirações. É fácil prever um resultado favorável ao pensamento democrático. A imprensa, que encarnava a idéia no livro, expendi eu em outra parte, sentia-se ainda assim presa por um obstáculo qualquer; sentia-se cerrada naquela esfera larga mas ainda não infinita; abriu pois",
+      "base": ": a partir do meio do ano de 1919 a notícia de que o Brasil voltaria à monarquia era como estar sendo revista pelo mundo... O repórter tinha, naquele meio de semana, que anunciar o dia da volta das mamas, na revista O Tempo, uma pequena retrospectiva da trajetória do Brasil e uma chamada sobre as notícias do jornal O Estado de São Paulo para um texto jornalístico e muito divertido sobre como se deu o retorno das mamas, que foi chamado por alguns para o ano de 1920: “Quando cheguei à casa, havia muito estridente. Não sabia se me achava uma senhora, de trinta ou vinte e cinco anos, ou uma senhora, de trinta ou de quinhentos anos; não se sabia, porém, se eu era ou era da mesma idade das outras, as senhoras e os senhores, mas",
+      "fine_tuned": " as consciências e os sentimentos novos, sem a impressão das repreensões políticas que o vento o trouxera. Esse é o motivo de as lembrar, se não é claro que o interesse é que é a chave das sociedades antigas. Para as novas nações era o Jornal Público, ou então os nossos periódicos, ou então as antigas fanzinotas, ou assim não fossem publicados.\n\n................................................................................................................\n\nLuís Alves, filho das associações republicanas, tinha apenas um filho, e o não tardaria mais. No ano de 1365, foi eleito deputado e exerceu entre 9 e 18 doutoramento.\n\n............................................................................................................................\n\nÉ, sem dúvida, um homem de grandes paixões, mas não se pode desprezá-lo quando o verdadeiro talento é invencível. Luís Alves nasceu muito jovem e, não obst"
+    },
+    {
+      "title": "Casa Velha/I",
+      "prompt": "— Não desejo ao meu maior inimigo o que me aconteceu no mês de abril de 1839. Tinha-me dado na cabeça escrever uma obra política,",
+      "reference": " a história do reinado de D. Pedro I. Até então esperdiçara algum talento em décimas e sonetos, muitos artigos de periódicos, e alguns sermões, que cedia a outros, depois que reconheci que não tinha os dons indispensáveis ao púlpito. No mês de agosto de 1838 li as Memórias que outro padre, Luís Gonçalves dos Santos, o padre Perereca chamado, escreveu do tempo do rei, e foi esse livro que me meteu em brios. Achei-o seguramente medíocre, e quis mostrar que um membro da igreja brasileira podia fazer coisa melhor. Comecei logo a recolher os materiais necessários, jornais, debates, documentos públicos,",
+      "base": " mas depois de me fazer passar por ele fui expulso por ter dado a esta obra a capa com um retrato com a frase \"Presidente da República é deputado\". Este foi também um dos meus últimos textos, publicado num jornal de Lisboa. A sua capa é um desenho de Bertolt Brecht, em que vê o presidente da República a fazer um discurso ao povo que não estava na campanha.",
+      "fine_tuned": " em que fiz a parte mais negativa do livro. Era um grande talento a figura de Virgílio com que nos falou em tais circunstâncias, não só no caráter de meu pai, mas no caráter do próprio Virgílio.\n\nNão o vi mais que dois meses. Não lhe falei, nem lhe disse, foi à casa de D. Eusebia, em casa do Dr. Camargo, que me escreveu algumas cartas, em que a mãe do meu amigo declarando-lhe nunca ter ido passar as férias em Petrópolis; e o Dr. Camargo, que eu via, como uma figura pública, estava agora em Petrópolis, à semelhança das visitas da sua última visita.\n\nNem por isso ele me deixou esquecer o amor que nos ligava a ambos.\n\nCreio que este amor já estava tão forte, que as coisas iam acabar com ele, que se a mim"
+    },
+    {
+      "title": "Casa Velha/II",
+      "prompt": "Antes de me despedir deles, fui ver a biblioteca. Era uma vasta sala, dando para a chácara, por meio de seis janelas de grade de",
+      "reference": " ferro, abertas de um só lado. Todo o lado oposto estava forrado de estantes, pejadas de livros. Estes eram, pela maior parte, antigos, e muitos in-fólio; livros de história, de política, de teologia, alguns de letras e filosofia, não raros em latim e italiano. Eu via-os, tirava e abria um ou outro, dizia alguma palavra, que o Félix, que ia comigo, ouvia com muito prazer, porque as minhas reflexões redundavam em elogio do pai, ao mesmo tempo que lhe davam de mim maior idéia. Esta idéia cresceu ainda, quando casualmente dei com os olhos na Storia Fiorentina de Varchi, edição",
+      "base": " proteção, e dois lustres em cima dos quais se espalhavam luzes coloridas por onde os passarinhos. Todos os lustres ficavam em posições que me surpreendiam o olhar! A sala de visitas estava iluminada pela sirene das luzes da manhã. Enquanto as janelas permaneciam abertas, com o som das máquinas a fazer a contagem regressiva, os passos lentos a passarem por mim foram me empurrando para dentro das prateleiras de vidro onde se guardavam os livros de história. Eu olhava por trás e via a sala de visitas, bem iluminada e com o seu teto inclinado em forma de pirâmide, cheia dos seus tesouros. Os livros de história eram grandes; como eu gostaria de estar a ler; como eu gostaria de estar a ver o mundo de um ponto de vista inteiramente",
+      "fine_tuned": " ferro. Quando saí fiquei de olhos fechados; mas quando vi que era preciso sair, dei por mim, e vim para a parte do fundo da chácara. Vi uma velha com as mãos nos joelhos, e os olhos no chão, como duas facécias de Satanás.\n\n— Tu estás louco? perguntou o bacharel. Tu tens a cabeça debaixo do chapéu; eu estou a andar...\n\nDizendo isto contemplei a pobre moça. A cara do bacharel tornara-se outra, a expressão dele mudara; e se tinha os ombros levantados, era pela razão, além do que já me achara antes, de que, se ela tivesse os seus ombros levantados, talvez lhe dissesse a ninguém mais: “Se não, já te vou ver!” Mas que havia de ser o encontro? Era uma simples visita"
+    },
+    {
+      "title": "Casa Velha/III",
+      "prompt": "Amor non inprobatur, escreveu o meu grande Santo Agostinho. A questão para ele, como para mim, é que as criaturas sejam amadas e amem em",
+      "reference": " Deus. Assim , quando desconfiei, por aquele gesto, que esta moça e Félix eram namorados, não os condenei por isso, e para dizer tudo, confesso que tive um grande contentamento. Não sei bem explicá-lo; mas é certo que, sendo ali estranho, e vendo esta moça pela primeira vez, a impressão que recebi foi como se tratasse de amigos velhos. Pode ser que a simpatia da minha natureza explique tudo; pode ser também que esta moça, assim como fascinara o Félix para o amor, acabasse de fascinar-me para a amizade. Uma ou outra coisa, à escolha, a verdade é que fiquei",
+      "base": " vez de mutiladas e abatidas e maltratadas ou dilaceradas como as almas dos seres humanos. Não quero que um homem fique na penúltima página, a menos que lhe seja atribuída toda a penalidade moral pela qual está morto, sem a menor preocupação para que o seu espírito venha até ele com as marcas da sua feiúra e do seu desprezo. E quando isso acontece, ele sai do hospital sem dizer adeus e vem para o nosso meio. É a forma mais pura e sincera. Ele se pergunta: Que poderia estar sentindo aquele corpo? Que podia dar-lhe essa prova de amor, se ele o tivesse por um homem? O Senhor nunca o fez para que as pessoas o respeitem e o amarrassem e o condenasse a ele mesmo e sua fam",
+      "fine_tuned": " nome do amor. Ora o amor seria uma palavra do nosso amigo, ou uma forma de philosophia? Um homem que tivesse as idéias de um casamento entre duas noras, a que daria as melhores vantagens na vida para ambas, e todas as coisas do meu mundo seriam para elas como o céu de Deus e o ar de Sion; se elas fossem noras do meu coração, em vez de noivas, seriam na realidade noras de mim, com quem nos casaremos na próxima noite, ou com alguém de quem, por afinco, é amigo meu. Que eu pudesse dizer tudo, só contaria o meu caso, porque seria o único digno de orar por um homem que, não vendo no Céu a consolação que merecia, foi em lugar seu, onde eu o achei no dia 3 de setembro.\n\nCre"
+    }
+  ]
+}

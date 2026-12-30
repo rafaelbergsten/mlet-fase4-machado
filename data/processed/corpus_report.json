@@ -1,0 +1,74 @@
+{
+  "raw_records": 1793,
+  "raw_chars": 13763622,
+  "gutenberg_records_dropped": 12,
+  "wikisource_records": 1781,
+  "short_pages_dropped": 48,
+  "verse_or_drama_pages_dropped": 245,
+  "verse_or_drama_chars_dropped": 979080,
+  "duplicate_pages_dropped": 7,
+  "duplicate_chars_dropped": 54521,
+  "documents": 1481,
+  "chars": 8774434,
+  "splits": {
+    "train": {
+      "documents": 1379,
+      "works": 255,
+      "chars": 7861967
+    },
+    "validation": {
+      "documents": 46,
+      "works": 21,
+      "chars": 470242
+    },
+    "test": {
+      "documents": 56,
+      "works": 17,
+      "chars": 442225
+    }
+  },
+  "holdout_works": {
+    "validation": [
+      "A Nação (Rio de Janeiro)",
+      "A chinela turca",
+      "A mágoa do infeliz Cosme",
+      "Adão e Eva",
+      "Aurora sem dia",
+      "D. Benedita",
+      "D. Jucunda",
+      "Ex Cathedra",
+      "Frei Simão",
+      "Garrett",
+      "Incorrigível",
+      "Linha Reta e Linha Curva",
+      "O capitão Mendonça",
+      "O carro nº 13",
+      "O programa",
+      "Papéis Velhos",
+      "Papéis avulsos",
+      "Pedro Luís",
+      "Pobre Finoca!",
+      "Possível e impossível",
+      "Um Erradio"
+    ],
+    "test": [
+      "A Estátua de José de Alencar",
+      "A reforma pelo jornal",
+      "Casa Velha",
+      "Casada e Viúva",
+      "Conto de Escola",
+      "Crônica de Machado de Assis de 4 de julho de 1883",
+      "Encher tempo",
+      "Magalhães de Azeredo: Procelárias",
+      "Manuscrito de um sacristão",
+      "Missa do galo",
+      "Nem uma nem outra",
+      "O empréstimo",
+      "Oliveira Lima: Secretário d'el-rei",
+      "Ponto de Vista",
+      "Páginas Recolhidas",
+      "Revista Luso-Brasileira",
+      "Uma excursão milagrosa"
+    ]
+  }
+}
