@@ -2,7 +2,7 @@
 
 Prova substitutiva da Fase 4 de Machine Learning Engineering (FIAP). O projeto ajusta um modelo de linguagem pré-treinado em português, com Hugging Face Transformers, sobre a prosa de Machado de Assis. O modelo ajustado continua qualquer começo de texto à maneira machadiana. O resultado está publicado num playground no Streamlit.
 
-- **Playground**: _link adicionado após o deploy_
+- **Playground**: https://mlet-fase4-machado.streamlit.app/
 - **Vídeo**: _link adicionado após a gravação_
 - **Modelo no Hugging Face Hub**: [raftechx42/tucano-160m-machado](https://huggingface.co/raftechx42/tucano-160m-machado)
 - **Análise passo a passo**: [`notebooks/analise_machado.ipynb`](notebooks/analise_machado.ipynb)
