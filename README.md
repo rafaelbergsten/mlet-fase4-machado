@@ -214,4 +214,4 @@ Sem a pasta `models/tucano-160m-machado`, o app baixa do Hub a revisão fixada e
 
 ## Deploy
 
-O app roda no Streamlit Community Cloud, apontando para `app.py` na branch `main`, com Python 3.12. O `requirements.txt` instala o torch de CPU direto do índice do PyTorch, sem as bibliotecas de CUDA, e fixa as mesmas versões do treino. Um teste confere essa correspondência. Os pesos ficam no Hugging Face Hub, carregados numa revisão fixa.
+O app roda no Streamlit Community Cloud, apontando para `app.py` na branch `main`. O `requirements.txt` instala o torch de CPU direto do índice do PyTorch, sem as bibliotecas de CUDA, com um wheel para cada Python que o Community Cloud oferece (3.12 a 3.14), e fixa as mesmas versões do treino. Um teste confere essa correspondência. Os pesos ficam no Hugging Face Hub, carregados numa revisão fixa.
