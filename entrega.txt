@@ -1,0 +1,5 @@
+Prova Substitutiva - Fase 4 - Machine Learning Engineering
+
+Repositório GitHub: https://github.com/rafaelbergsten/mlet-fase4-machado
+Aplicação no Streamlit: https://mlet-fase4-machado.streamlit.app/
+Vídeo: https://drive.google.com/file/d/11_KXLtmjfol-9D_xjjQ0nTeWceH3eIY4/view?usp=sharing
